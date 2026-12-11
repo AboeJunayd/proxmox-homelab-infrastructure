@@ -1,6 +1,6 @@
 # Firewall Configuration
 
-[Back to project overview](../README.md)
+[Back to project overview](../../README.md)
 
 OPNsense controls routed traffic between the five lab VLANs and provides restricted outbound connectivity.
 
@@ -54,7 +54,7 @@ Correcting the rule order restored GUI access. This demonstrated why troubleshoo
 
 ## SECURITY VLAN Rule Configuration
 
-![OPNsense SECURITY VLAN interface rules](../screenshots/firewall/security-vlan-rules.png)
+![OPNsense SECURITY VLAN interface rules](../../screenshots/firewall/security-vlan-rules.png)
 
 *Manual IPv4 interface rules for VLAN 40: allow gateway ICMP and DNS, block other private destinations, then permit outbound HTTPS. Automatically generated rules are collapsed. This screenshot documents configuration; enforcement requires separate connection tests and firewall logs.*
 

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[Back to project overview](../README.md)
+[Back to project overview](../../README.md)
 
 These cases summarize issues investigated during the lab build. Results reflect the recorded checkpoints.
 

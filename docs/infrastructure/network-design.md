@@ -1,6 +1,6 @@
 # Network Design
 
-[Back to project overview](../README.md)
+[Back to project overview](../../README.md)
 
 The lab uses five functional VLANs behind OPNsense. Proxmox provides virtual switching; OPNsense provides inter-VLAN routing, firewall controls and outbound NAT.
 

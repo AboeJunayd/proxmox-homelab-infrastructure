@@ -1,6 +1,6 @@
 # Validation
 
-[Back to project overview](../README.md)
+[Back to project overview](../../README.md)
 
 This page summarizes validation recorded during the build and migration. Results describe the environment at those checkpoints.
 
@@ -31,7 +31,7 @@ Agent status establishes connectivity. Each specific log source and detection re
 
 ### Agent Connectivity Checkpoint — 27 November 2026
 
-![Wazuh dashboard showing five active lab agents](../screenshots/wazuh/wazuh-agents.png)
+![Wazuh dashboard showing five active lab agents](../../screenshots/wazuh/wazuh-agents.png)
 
 All five lab agents are active, with zero disconnected, pending or never-connected agents. The displayed addresses align with the segmented network design.
 

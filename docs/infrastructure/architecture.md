@@ -1,6 +1,6 @@
 # Infrastructure Architecture
 
-[Back to project overview](../README.md)
+[Back to project overview](../../README.md)
 
 The lab provides identity, application and monitoring services for controlled security investigations. It runs on a single Proxmox VE host with 64 GB RAM, 1 TB NVMe storage and one physical network interface.
 

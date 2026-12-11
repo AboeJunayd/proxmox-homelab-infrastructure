@@ -61,12 +61,12 @@ Backup archives passed compression integrity checks. An isolated VM restore has 
 
 | Document | Contents |
 |---|---|
-| [Infrastructure Architecture](docs/architecture.md) | Components, design decisions and constraints |
-| [Network Design](docs/network-design.md) | VLANs, addressing, routing, DNS and DHCP |
-| [Firewall Configuration](docs/firewall-configuration.md) | Required traffic flows and policy structure |
-| [Validation](docs/validation.md) | Recorded results and outstanding checks |
-| [Troubleshooting](docs/troubleshooting.md) | DNS and management network investigations |
-| [Wazuh Tuning](docs/wazuh-tuning/README.md) | Initial baseline, suppression scope and exported local rules |
+| [Infrastructure Architecture](docs/infrastructure/architecture.md) | Components, design decisions and constraints |
+| [Network Design](docs/infrastructure/network-design.md) | VLANs, addressing, routing, DNS and DHCP |
+| [Firewall Configuration](docs/infrastructure/firewall-configuration.md) | Required traffic flows and policy structure |
+| [Validation](docs/infrastructure/validation.md) | Recorded results and outstanding checks |
+| [Troubleshooting](docs/infrastructure/troubleshooting.md) | DNS and management network investigations |
+| [Wazuh Tuning](docs/wazuh/README.md) | Initial baseline, suppression scope and exported local rules |
 
 ## Next Steps
 
