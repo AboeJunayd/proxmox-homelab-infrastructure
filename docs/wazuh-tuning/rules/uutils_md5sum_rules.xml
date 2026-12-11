@@ -1,0 +1,12 @@
+<group name="local,rootcheck,">
+
+  <!-- Verified against installed uutils packages on xubuntu-vm.
+       Applies to all agents; does not validate future file integrity. -->
+  <rule id="100510" level="0">
+    <if_sid>510</if_sid>
+    <field name="file" type="pcre2">^/(?:usr/)?bin/(?:cat|chgrp|chmod|chown|date|echo|env|ls|md5sum|uname)$</field>
+    <match type="pcre2">^Trojaned version of file '[^']+' detected\. Signature used: '\Qbash|^/bin/sh|file\.h|proc\.h|/dev/[^cfhlnrstuw]|^/bin/.*sh\E' \(Generic\)\.$</match>
+    <description>Suppress investigated uutils generic rootcheck signature.</description>
+  </rule>
+
+</group>

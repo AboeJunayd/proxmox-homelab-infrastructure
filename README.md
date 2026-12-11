@@ -66,6 +66,7 @@ Backup archives passed compression integrity checks. An isolated VM restore has 
 | [Firewall Configuration](docs/firewall-configuration.md) | Required traffic flows and policy structure |
 | [Validation](docs/validation.md) | Recorded results and outstanding checks |
 | [Troubleshooting](docs/troubleshooting.md) | DNS and management network investigations |
+| [Wazuh Tuning](docs/wazuh-tuning/README.md) | Initial baseline, suppression scope and exported local rules |
 
 ## Next Steps
 

@@ -1,0 +1,81 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+</group>
+<group name="local,windows,windows_security,">
+
+  <rule id="100100" level="0">
+    <if_sid>60137</if_sid>
+    <description>Suppress Windows User Logoff alerts.</description>
+  </rule>
+
+  <rule id="100101" level="0">
+    <if_sid>60106</if_sid>
+
+    <field name="win.eventdata.logonType" type="pcre2">^3$</field>
+
+    <field name="win.eventdata.targetDomainName" type="pcre2">(?i)^(KCPROJECTS|AD\.KCPROJECTS\.TEST)$</field>
+
+    <field name="win.eventdata.targetUserName" type="pcre2">(?i)^(Administrator|adminkc|adminsz|d\.leeuwen|dev\.test|Guest|j\.leeuwen|krbtgt|n\.leeuwen|DC01\$|WIN11-01\$|WIN11-02\$)$</field>
+
+    <description>Suppress successful network logons for explicitly listed homelab domain accounts.</description>
+  </rule>
+
+</group>
+<group name="local,syscheck,">
+
+  <rule id="100102" level="0">
+    <if_sid>752,598</if_sid>
+    <field name="file" type="pcre2">(?i)^HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\(?:AarSvc|BcastDVRUserService|BluetoothUserService|CDPUserSvc|CaptureService|CloudBackupRestoreSvc|ConsentUxUserSvc|CredentialEnrollmentManagerUserSvc|DeviceAssociationBrokerSvc|DevicePickerUserSvc|DevicesFlowUserSvc|MessagingService|NPSMSvc|OneSyncSvc|P9RdrService|PenService|PimIndexMaintenanceSvc|PrintWorkflowUserSvc|UdkUserSvc|UnistoreSvc|UserDataSvc|WpnUserService|cbdhsvc|webthreatdefusersvc)_[0-9a-f]+(?:\\(?:Security|TriggerInfo(?:\\[0-9]+)?))?$</field>
+    <description>Suppress registry value additions for listed Windows per-user service instances.</description>
+  </rule>
+
+</group>
+<group name="local,windows,windows_application,">
+
+  <rule id="100103" level="0">
+    <if_sid>60642</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-SPP$</field>
+    <field name="win.system.eventID" type="pcre2">^16384$</field>
+    <description>Suppress successful Software Protection service scheduling.</description>
+  </rule>
+
+</group>
+<group name="local,windows,windows_system,">
+
+  <rule id="100104" level="0">
+    <if_sid>61104</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Service Control Manager$</field>
+    <field name="win.system.eventID" type="pcre2">^7040$</field>
+    <field name="win.eventdata.param4" type="pcre2">^BITS$</field>
+    <field name="win.eventdata.param2" type="pcre2">^auto start$</field>
+    <field name="win.eventdata.param3" type="pcre2">^demand start$</field>
+    <description>Suppress BITS startup change from automatic to manual.</description>
+  </rule>
+
+  <rule id="100105" level="0">
+    <if_sid>61104</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Service Control Manager$</field>
+    <field name="win.system.eventID" type="pcre2">^7040$</field>
+    <field name="win.eventdata.param4" type="pcre2">^BITS$</field>
+    <field name="win.eventdata.param2" type="pcre2">^demand start$</field>
+    <field name="win.eventdata.param3" type="pcre2">^auto start$</field>
+    <description>Suppress BITS startup change from manual to automatic.</description>
+  </rule>
+
+</group>
