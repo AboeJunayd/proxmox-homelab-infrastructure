@@ -33,4 +33,4 @@ These are lab-specific tradeoffs: malicious network logons using listed accounts
 
 Tuning is ongoing. This directory will be updated as testing identifies new noise patterns, detection gaps and hardening opportunities.
 
-Technical configuration: [rules](../../config/wazuh/rules).
+Technical configuration: [rules](rules).
