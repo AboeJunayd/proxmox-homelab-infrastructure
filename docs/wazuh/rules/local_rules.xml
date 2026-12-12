@@ -40,9 +40,9 @@
 <group name="local,syscheck,">
 
   <rule id="100102" level="0">
-    <if_sid>752,598</if_sid>
+    <if_sid>752,598,751,597</if_sid>
     <field name="file" type="pcre2">(?i)^HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\(?:AarSvc|BcastDVRUserService|BluetoothUserService|CDPUserSvc|CaptureService|CloudBackupRestoreSvc|ConsentUxUserSvc|CredentialEnrollmentManagerUserSvc|DeviceAssociationBrokerSvc|DevicePickerUserSvc|DevicesFlowUserSvc|MessagingService|NPSMSvc|OneSyncSvc|P9RdrService|PenService|PimIndexMaintenanceSvc|PrintWorkflowUserSvc|UdkUserSvc|UnistoreSvc|UserDataSvc|WpnUserService|cbdhsvc|webthreatdefusersvc)_[0-9a-f]+(?:\\(?:Security|TriggerInfo(?:\\[0-9]+)?))?$</field>
-    <description>Suppress registry value additions for listed Windows per-user service instances.</description>
+    <description>Suppress registry key and value additions and deletions for listed Windows per-user service instances.</description>
   </rule>
 
 </group>

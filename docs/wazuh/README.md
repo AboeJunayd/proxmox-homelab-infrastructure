@@ -4,6 +4,8 @@ After establishing the infrastructure, Wazuh generated over 10,000 alerts before
 
 The objective is a usable baseline for attack simulations, detection development, use case testing and subsequent hardening.
 
+[Sysmon onboarding](sysmon/README.md) · [Rule register and validation](rules/README.md)
+
 ## Initial Tuning
 
 | Source rule | Suppression scope |
@@ -28,9 +30,9 @@ These are lab-specific tradeoffs: malicious network logons using listed accounts
 ## Next Steps
 
 - Verify suppression and retained detection coverage.
-- Clear historical alerts after validation and establish a new measurement point.
+- Preserve history and compare equivalent coverage windows. Record deployment times and outages.
 - Build dashboards and develop detection use cases through controlled attack simulations.
 
 Tuning is ongoing. This directory will be updated as testing identifies new noise patterns, detection gaps and hardening opportunities.
 
-Technical configuration: [rules](rules).
+On 12 December 2026, all three Windows agents synchronized and produced indexed Sysmon alerts. The rule register covers the registry deletion, PAM, sudo and rootcheck changes. Five FIM rules remain at level 5 for validation.
