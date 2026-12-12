@@ -16,7 +16,7 @@ The earlier DC01 pilot also produced event 1 at 21:27:03 CET. Sysmon recorded wa
 
 The local Windows agent configuration listed Application, Security, System and the active response log. The default group had an empty configuration. I created a windows group and assigned DC01 first.
 
-![DC01 retains default membership and joins windows](screenshots/pilot.webp)
+![DC01 retains default membership and joins windows](../../../screenshots/wazuh/sysmon/pilot.webp)
 
 On wazuh01, stage [agent.conf](agent.conf) as `/var/ossec/etc/shared/windows/.agent.conf.tmp` with the original file permissions. Merge the localfile block if the group already has settings. Validate before publishing.
 
@@ -42,17 +42,17 @@ The computer startup script runs as SYSTEM. On the folder and both files, Authen
 
 In **SEC - Sysmon Deployment**, open Computer Configuration → Policies → Windows Settings → Scripts (Startup/Shutdown) → Startup → **PowerShell Scripts**. Enter the UNC path and leave parameters empty.
 
-![Adding the PowerShell startup script](screenshots/startup.webp)
+![Adding the PowerShell startup script](../../../screenshots/wazuh/sysmon/startup.webp)
 
 Link the policy to Lab-Developer-Workstations and Workstations.
 
-![Both workstation OU links in Group Policy Management](screenshots/links.webp)
+![Both workstation OU links in Group Policy Management](../../../screenshots/wazuh/sysmon/links.webp)
 
 ## 3. Check policy and installation separately
 
 Run `gpupdate /force` and `gpresult /r /scope computer` in elevated PowerShell. WIN11-01 applied both the Sysmon policy and the Defender hardening policy.
 
-![Applied computer policies on WIN11-01](screenshots/policy.webp)
+![Applied computer policies on WIN11-01](../../../screenshots/wazuh/sysmon/policy.webp)
 
 Restart the workstation, then inspect the service and deployment log.
 
@@ -63,7 +63,7 @@ Get-Content C:\Windows\Temp\Sysmon-Deployment.log
 
 The captured installation took five seconds. If feature activation requires a reboot, the script retries at the next startup. Any existing Sysmon service causes an early exit, even if stopped. Later XML changes require a separate update procedure.
 
-![Running service and successful installation at 22:07:42 CET](screenshots/installation.webp)
+![Running service and successful installation at 22:07:42 CET](../../../screenshots/wazuh/sysmon/installation.webp)
 
 ## 4. Enroll and verify both workstations
 
@@ -75,11 +75,11 @@ sudo /var/ossec/bin/agent_groups -a -i 005 -g windows
 sudo /var/ossec/bin/agent_groups -l
 ```
 
-![Five default members and three Windows members](screenshots/groups.webp)
+![Five default members and three Windows members](../../../screenshots/wazuh/sysmon/groups.webp)
 
 Check each ID with `sudo /var/ossec/bin/agent_groups -S -i 002`, repeating for 004 and 005.
 
-![All three agents report synchronized](screenshots/sync.webp)
+![All three agents report synchronized](../../../screenshots/wazuh/sysmon/sync.webp)
 
 ## 5. Confirm indexed alerts
 
