@@ -4,6 +4,30 @@
 <!-- Copyright (C) 2015, Wazuh Inc. -->
 
 <!-- Example -->
+<group name="local,syslog,">
+
+  <rule id="100106" level="0">
+    <if_sid>5501</if_sid>
+    <user type="pcre2">^adminkc$</user>
+    <description>Suppress PAM session openings for homelab admin adminkc.</description>
+  </rule>
+
+  <rule id="100115" level="0">
+    <if_sid>5402</if_sid>
+    <program_name type="pcre2">^sudo$</program_name>
+    <match type="pcre2">^\s*adminkc\s+:\s+TTY=</match>
+    <description>Suppress successful sudo commands executed by adminkc.</description>
+  </rule>
+
+  <rule id="100116" level="0">
+    <if_sid>5501</if_sid>
+    <program_name type="pcre2">^sudo$</program_name>
+    <match type="pcre2">pam_unix\(sudo:session\): session opened for user root\(uid=0\) by adminkc\(uid=[0-9]+\)$</match>
+    <description>Suppress sudo PAM sessions opened by adminkc for root.</description>
+  </rule>
+
+</group>
+
 <group name="local,syslog,sshd,">
 
   <!--
@@ -76,6 +100,80 @@
     <field name="win.eventdata.param2" type="pcre2">^demand start$</field>
     <field name="win.eventdata.param3" type="pcre2">^auto start$</field>
     <description>Suppress BITS startup change from manual to automatic.</description>
+  </rule>
+
+</group>
+<group name="local,pam,">
+
+  <rule id="100107" level="1">
+    <if_sid>5503</if_sid>
+    <match type="pcre2">pam_unix\((?:login|xfce4-screensaver):auth\):</match>
+    <description>Track local console and screen unlock authentication failures.</description>
+    <options>no_log</options>
+  </rule>
+
+  <rule id="100108" level="10" frequency="6" timeframe="300">
+    <if_sid>100107</if_sid>
+    <if_matched_sid>100107</if_matched_sid>
+    <same_user />
+    <description>Repeated local authentication failures for $(dstuser) within five minutes.</description>
+    <group>authentication_failures,</group>
+  </rule>
+
+</group>
+<group name="local,windows,windows_security,">
+
+  <rule id="100109" level="0">
+    <if_sid>67028</if_sid>
+    <field name="win.system.eventID" type="pcre2">^4672$</field>
+    <field name="win.eventdata.subjectUserName" type="pcre2">^adminkc$</field>
+    <field name="win.eventdata.subjectDomainName" type="pcre2">^KCPROJECTS$</field>
+    <field name="win.eventdata.subjectUserSid" type="pcre2">^REPLACE_WITH_EXACT_LAB_ACCOUNT_SID$</field>
+    <description>Suppress special privileges logon alerts for the explicit homelab domain admin account.</description>
+  </rule>
+
+
+</group>
+<group name="local,syscheck,">
+
+  <rule id="100110" level="5">
+    <if_sid>594</if_sid>
+    <field name="file" type="pcre2">(?i)^HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\TPM\\WMI(?:\\.*)?$</field>
+    <match type="pcre2">(?m)^Mode: scheduled\r?\nChanged attributes: mtime\r?$</match>
+    <description>TPM WMI registry key modification time change only.</description>
+  </rule>
+
+</group>
+<group name="local,syscheck,">
+
+  <rule id="100111" level="5">
+    <if_sid>750</if_sid>
+    <match type="pcre2">(?i)^Registry Value '\[x(?:32|64)\] HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\W32Time\\(?:SecureTimeLimits\\(?:SecureTimeEstimated|SecureTimeHigh|SecureTimeLow)|SecureTimeLimits\\RunTime\\(?:SecureTimeTickCount|SecureTimeConfidence)|Config\\LastKnownGoodTime|Config\\Status\\LastGoodSampleInfo)' modified\r?\nMode: scheduled</match>
+    <description>Monitor scheduled changes to known Windows Time runtime registry values.</description>
+  </rule>
+
+</group>
+<group name="local,syscheck,">
+
+  <rule id="100112" level="5">
+    <if_sid>750</if_sid>
+    <match type="pcre2">(?i)^Registry Value '\[x(?:32|64)\] HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}\\(?:LeaseObtainedTime|LeaseTerminatesTime|T1|T2)' modified\r?\nMode: scheduled</match>
+    <description>Monitor scheduled DHCP lease and renewal timestamp changes.</description>
+  </rule>
+
+</group>
+<group name="local,syscheck,">
+
+  <rule id="100113" level="5">
+    <if_sid>750</if_sid>
+    <match type="pcre2">(?i)^Registry Value '\[x(?:32|64)\] HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\VSS\\Diag\\SPP\\(?:SppEnumGroups|SppGetSnapshots) \((?:Enter|Leave)\)' modified\r?\nMode: scheduled</match>
+    <description>Monitor scheduled VSS SPP diagnostic registry value changes.</description>
+  </rule>
+
+  <rule id="100114" level="5">
+    <if_sid>750</if_sid>
+    <match type="pcre2">(?i)^Registry Value '\[x(?:32|64)\] HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\rdyboost\\(?:Parameters\\(?:BootPlan|LastBootPlanUserTime|ReadyBootPlanAge)|Diagnostics\\ReadyBootTrainingCountSinceLastServicing)' modified\r?\nMode: scheduled</match>
+    <description>Monitor scheduled ReadyBoost runtime registry value changes.</description>
   </rule>
 
 </group>

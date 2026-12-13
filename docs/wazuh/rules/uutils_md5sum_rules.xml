@@ -9,4 +9,58 @@
     <description>Suppress investigated uutils generic rootcheck signature.</description>
   </rule>
 
+  <!-- Investigated on ubuntu-web01: uutils ls, package verification clean. -->
+  <rule id="100511" level="0">
+    <if_sid>510</if_sid>
+    <hostname type="pcre2">^ubuntu-web01$</hostname>
+    <field name="file" type="pcre2">^/bin/ls$</field>
+    <match type="pcre2">^Trojaned version of file '/bin/ls' detected\. Signature used: '\Qbash|^/bin/sh|dev/[^clu]|\.tmp/lsfile|duarawkz|/prof|/security|file\.h\E' \(Generic\)\.$</match>
+    <description>Suppress investigated uutils ls rootcheck signature on ubuntu-web01.</description>
+  </rule>
+
+  <!-- Verified Rust Coreutils on xubuntu-vm and ubuntu-web01 -->
+  <rule id="100512" level="0">
+    <if_sid>510</if_sid>
+    <hostname type="pcre2">^(?:xubuntu-vm|ubuntu-web01)$</hostname>
+    <field name="file" type="pcre2">^/(?:usr/)?bin/(?:cat|chgrp|chmod|chown|echo)$</field>
+    <match type="pcre2">^Trojaned version of file '[^']+' detected\. Signature used: '\Qbash|^/bin/sh|file\.h|proc\.h|/dev/[^cl]|^/bin/.*sh\E' \(Generic\)\.$</match>
+    <description>Suppress verified Rust Coreutils generic rootcheck signature.</description>
+  </rule>
+
+  <!-- Rust Coreutils env -->
+  <rule id="100513" level="0">
+    <if_sid>510</if_sid>
+    <hostname type="pcre2">^(?:xubuntu-vm|ubuntu-web01)$</hostname>
+    <field name="file" type="pcre2">^/(?:usr/)?bin/env$</field>
+    <match type="pcre2">^Trojaned version of file '[^']+' detected\. Signature used: '\Qbash|^/bin/sh|file\.h|proc\.h|/dev/|^/bin/.*sh\E' \(Generic\)\.$</match>
+    <description>Suppress verified Rust Coreutils env rootcheck signature.</description>
+  </rule>
+
+  <!-- Rust Coreutils uname -->
+  <rule id="100514" level="0">
+    <if_sid>510</if_sid>
+    <hostname type="pcre2">^(?:xubuntu-vm|ubuntu-web01)$</hostname>
+    <field name="file" type="pcre2">^/(?:usr/)?bin/uname$</field>
+    <match type="pcre2">^Trojaned version of file '[^']+' detected\. Signature used: '\Qbash|^/bin/sh|file\.h|proc\.h|^/bin/.*sh\E' \(Generic\)\.$</match>
+    <description>Suppress verified Rust Coreutils uname rootcheck signature.</description>
+  </rule>
+
+  <!-- Rust Coreutils ls: remaining investigated paths -->
+  <rule id="100515" level="0">
+    <if_sid>510</if_sid>
+    <hostname type="pcre2">^(?:xubuntu-vm|ubuntu-web01)$</hostname>
+    <field name="file" type="pcre2">^/(?:usr/)?bin/ls$</field>
+    <match type="pcre2">^Trojaned version of file '[^']+' detected\. Signature used: '\Qbash|^/bin/sh|dev/[^clu]|\.tmp/lsfile|duarawkz|/prof|/security|file\.h\E' \(Generic\)\.$</match>
+    <description>Suppress verified Rust Coreutils ls rootcheck signature.</description>
+  </rule>
+
+  <!-- Rust Coreutils df: xubuntu-vm only -->
+  <rule id="100516" level="0">
+    <if_sid>510</if_sid>
+    <hostname type="pcre2">^xubuntu-vm$</hostname>
+    <field name="file" type="pcre2">^/(?:usr/)?bin/df$</field>
+    <match type="pcre2">^Trojaned version of file '[^']+' detected\. Signature used: '\Qbash|^/bin/sh|file\.h|proc\.h|/dev/[^clurdv]|^/bin/.*sh\E' \(Generic\)\.$</match>
+    <description>Suppress verified Rust Coreutils df rootcheck signature on xubuntu-vm.</description>
+  </rule>
+
 </group>

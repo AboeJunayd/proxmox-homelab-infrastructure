@@ -2,11 +2,13 @@
 
 [Wazuh overview](../README.md) · [Sysmon onboarding](../sysmon/README.md)
 
-## Configuration provenance · 12 December 2026
+## Configuration provenance
 
-[local_rules.xml](local_rules.xml) contains the original manager export with one reconstructed change. Rule 100102 now includes parents 751 and 597 alongside 752 and 598. Its path expression is unchanged and the description covers both operations. The stock SSH example 100001 remains in the file. [uutils_md5sum_rules.xml](uutils_md5sum_rules.xml) contains the earlier export of 100510.
+- [local_rules.xml](local_rules.xml) starts from the saved manager output. The first PAM/sudo group reflects the later documented change for 100106, 100115, and 100116. The final state of 100106 still needs to be checked against the manager.
+- [uutils_md5sum_rules.xml](uutils_md5sum_rules.xml) uses the saved 100510 rule and the documented additions 100511–100516. Live host matching still needs validation.
+- Rule 100109 uses a placeholder instead of the real domain account SID. It will not match a real account as published. Keep the exact SID match when comparing with the live rule.
 
-The register below records subsequent work on wazuh01. Exact expressions for the additional rules require a fresh manager export. Replacing the live files with these snapshots would lose later changes.
+These are reconstructed homelab snapshots for review, not fresh exports or deployment-ready files. Do not copy them over the manager configuration. Compare them with current exports first.
 
 ## Windows and authentication
 
@@ -54,4 +56,4 @@ Rules 100512–100516 use both paths and specific signature text. Package checks
 
 ## Manager reconciliation
 
-Compare both files under /var/ossec/etc/rules/ with the repository before deployment. Run `sudo /var/ossec/bin/wazuh-analysisd -t` on the manager and check fresh events after reload. The rule 533 listening-port comparison was adjusted separately in command configuration. The Firefox UDP filter on xubuntu-vm still needs live verification.
+Compare both files under `/var/ossec/etc/rules/` with the repository. If you later make a manager change, run `sudo /var/ossec/bin/wazuh-analysisd -t` and validate with fresh events after the planned reload. The rule 533 listening-port comparison was adjusted separately in command configuration. The Firefox UDP filter on xubuntu-vm still needs live verification.
