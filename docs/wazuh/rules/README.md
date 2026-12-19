@@ -4,11 +4,11 @@
 
 ## Configuration provenance
 
-- [local_rules.xml](local_rules.xml) combines the earlier snapshot with the [19 December changes](../2026-12-19-tuning.md). The final manager listing confirmed IDs and levels for 100110–100125. Conditions and group placement were reconstructed from excerpts and scripts. Verify 100106 and its interaction with 100116 against the live manager.
+- [local_rules.xml](local_rules.xml) reflects the manager output captured on [19 December 2026](../2026-12-19-tuning.md). All 27 active rule definitions and their group names matched the earlier reconstruction after masking the account SID. The file follows the exported order and comments.
 - [uutils_md5sum_rules.xml](uutils_md5sum_rules.xml) uses the saved 100510 rule and the documented additions 100511–100516. Live host matching still needs validation.
 - Rule 100109 uses a placeholder instead of the real domain account SID. It will not match a real account as published. Keep the exact SID match when comparing with the live rule.
 
-These are reconstructed homelab snapshots for review, not fresh exports or deployment-ready files. Do not copy them over the manager configuration. Compare them with current exports first.
+These files are for review. Preserve the manager's original SID and verify the host-specific conditions before deploying any changes.
 
 ## Windows and authentication
 
@@ -18,10 +18,10 @@ These are reconstructed homelab snapshots for review, not fresh exports or deplo
 | 100101 | 0 | Parent 60106, type 3 network logons for listed domain accounts. Guest and krbtgt are included. Compromised accounts can match. |
 | 100102 | 0 | Per-user service registry keys and values. Historical path matches covered 236/242 value deletions and 61/62 key deletions. Live reduction pending. |
 | 100103–100105 | 0 | Successful Security-SPP scheduling and BITS startup changes in both directions. See XML for conditions. |
-| 100106 | 0 | Proposed scope narrowed to PAM 5501 after the original user match failed for sudo. Verify the deployed revision and other PAM sessions. |
+| 100106 | 0 | Manager export confirms PAM 5501 with user adminkc. Test whether this rule intercepts sessions intended for 100116. |
 | 100107 | 1, no_log | Count parent 5503 failures for login and xfce4-screensaver. |
 | 100108 | 10 | Six failures in 300 seconds per account and agent. Screen unlock threshold and account separation passed logtest. Console and cross-host isolation pending. |
-| 100109 | 0 | Parent 67028, Windows 4672 for KCPROJECTS account adminkc with SID ending in 1111. Covers all hosts and privilege sets. Session origin is unchecked. |
+| 100109 | 0 | Parent 67028, Windows 4672 for KCPROJECTS account adminkc with an exact SID match. Covers all hosts and privilege sets. Session origin is unchecked. |
 | 100115 / 100116 | 3 | Restored visibility for adminkc sudo commands (5402) and root session openings (5501). The earlier level 0 tests predate this change. |
 
 Keep 5502, 5557 and 2501 visible. Review broad administrator exceptions before testing detection coverage.
@@ -67,4 +67,4 @@ Rules 100512–100516 use both paths and specific signature text. Package checks
 
 ## Manager reconciliation
 
-Compare both files under `/var/ossec/etc/rules/` with the repository. If you later make a manager change, run `sudo /var/ossec/bin/wazuh-analysisd -t` and validate with fresh events after the planned reload. The rule 533 listening-port comparison was adjusted separately in command configuration. The Firefox UDP filter on xubuntu-vm still needs live verification.
+The separate uutils file still needs comparison with a fresh manager export. If you later make a manager change, run `sudo /var/ossec/bin/wazuh-analysisd -t` and validate with fresh events after the planned reload. The rule 533 listening-port comparison was adjusted separately in command configuration. The Firefox UDP filter on xubuntu-vm still needs live verification.
