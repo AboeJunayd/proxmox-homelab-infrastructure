@@ -1,3 +1,4 @@
+<!-- Reconstructed lab snapshot, 19 December 2026. See README.md before use. -->
 <!-- Local rules -->
 
 <!-- Modify it at your will. -->
@@ -12,18 +13,18 @@
     <description>Suppress PAM session openings for homelab admin adminkc.</description>
   </rule>
 
-  <rule id="100115" level="0">
+  <rule id="100115" level="3">
     <if_sid>5402</if_sid>
     <program_name type="pcre2">^sudo$</program_name>
     <match type="pcre2">^\s*adminkc\s+:\s+TTY=</match>
-    <description>Suppress successful sudo commands executed by adminkc.</description>
+    <description>Successful sudo command by adminkc.</description>
   </rule>
 
-  <rule id="100116" level="0">
+  <rule id="100116" level="3">
     <if_sid>5501</if_sid>
     <program_name type="pcre2">^sudo$</program_name>
     <match type="pcre2">pam_unix\(sudo:session\): session opened for user root\(uid=0\) by adminkc\(uid=[0-9]+\)$</match>
-    <description>Suppress sudo PAM sessions opened by adminkc for root.</description>
+    <description>Sudo session opened by adminkc for root.</description>
   </rule>
 
 </group>
@@ -136,7 +137,7 @@
 </group>
 <group name="local,syscheck,">
 
-  <rule id="100110" level="5">
+  <rule id="100110" level="3">
     <if_sid>594</if_sid>
     <field name="file" type="pcre2">(?i)^HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\TPM\\WMI(?:\\.*)?$</field>
     <match type="pcre2">(?m)^Mode: scheduled\r?\nChanged attributes: mtime\r?$</match>
@@ -146,7 +147,7 @@
 </group>
 <group name="local,syscheck,">
 
-  <rule id="100111" level="5">
+  <rule id="100111" level="3">
     <if_sid>750</if_sid>
     <match type="pcre2">(?i)^Registry Value '\[x(?:32|64)\] HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\W32Time\\(?:SecureTimeLimits\\(?:SecureTimeEstimated|SecureTimeHigh|SecureTimeLow)|SecureTimeLimits\\RunTime\\(?:SecureTimeTickCount|SecureTimeConfidence)|Config\\LastKnownGoodTime|Config\\Status\\LastGoodSampleInfo)' modified\r?\nMode: scheduled</match>
     <description>Monitor scheduled changes to known Windows Time runtime registry values.</description>
@@ -155,7 +156,7 @@
 </group>
 <group name="local,syscheck,">
 
-  <rule id="100112" level="5">
+  <rule id="100112" level="3">
     <if_sid>750</if_sid>
     <match type="pcre2">(?i)^Registry Value '\[x(?:32|64)\] HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}\\(?:LeaseObtainedTime|LeaseTerminatesTime|T1|T2)' modified\r?\nMode: scheduled</match>
     <description>Monitor scheduled DHCP lease and renewal timestamp changes.</description>
@@ -164,16 +165,107 @@
 </group>
 <group name="local,syscheck,">
 
-  <rule id="100113" level="5">
+  <rule id="100113" level="3">
     <if_sid>750</if_sid>
     <match type="pcre2">(?i)^Registry Value '\[x(?:32|64)\] HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\VSS\\Diag\\SPP\\(?:SppEnumGroups|SppGetSnapshots) \((?:Enter|Leave)\)' modified\r?\nMode: scheduled</match>
     <description>Monitor scheduled VSS SPP diagnostic registry value changes.</description>
   </rule>
 
-  <rule id="100114" level="5">
+  <rule id="100114" level="3">
     <if_sid>750</if_sid>
     <match type="pcre2">(?i)^Registry Value '\[x(?:32|64)\] HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\rdyboost\\(?:Parameters\\(?:BootPlan|LastBootPlanUserTime|ReadyBootPlanAge)|Diagnostics\\ReadyBootTrainingCountSinceLastServicing)' modified\r?\nMode: scheduled</match>
     <description>Monitor scheduled ReadyBoost runtime registry value changes.</description>
   </rule>
 
+  <rule id="100117" level="3">
+    <if_sid>92213</if_sid>
+    <field name="win.system.eventID">^11$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\Program Files \(x86\)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate\.exe$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\SYSTEM$</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:\\Users\\adminkc\\AppData\\Local\\Temp\\\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}-MicrosoftEdgeUpdateSetup_X86_\d+\.\d+\.\d+\.\d+\.exe$</field>
+    <description>Microsoft Edge Update created an expected temporary installer.</description>
+    <group>windows,sysmon,edge_update,</group>
+  </rule>
+
+  <rule id="100118" level="3">
+    <if_sid>92058</if_sid>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\Windows\\System32\\sdbinst\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\Windows\\System32\\svchost\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)^C:\\Windows\\System32\\sdbinst\.exe -m -bg$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)^C:\\Windows\\System32\\svchost\.exe -k LocalSystemNetworkRestricted -p -s PcaSvc$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\SYSTEM$</field>
+    <field name="win.eventdata.integrityLevel" type="pcre2">(?i)^System$</field>
+    <description>Expected sdbinst.exe execution by Program Compatibility Assistant Service (PcaSvc).</description>
+    <group>windows,sysmon,application_compatibility,</group>
+  </rule>
+
+  <rule id="100122" level="3">
+    <if_sid>92066</if_sid>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\Windows\\SysWOW64\\SecEdit\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1\.0\\powershell\.exe$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\SYSTEM$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)^"C:\\Windows\\System32\\SecEdit\.exe" /export /cfg C:\\Windows\\TEMP/secexport\.cfg$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">^powershell "\$null = secedit /export /cfg \$env:temp/secexport\.cfg; \$\(gc \$env:temp/secexport\.cfg \| Select-String \\"LSAAnonymousNameLookup\\"\)\.ToString\(\)\.Split\(\\"=\\"\)\[1\]\.Trim\(\)"$</field>
+    <description>Expected SecEdit export for Windows Server CIS LSAAnonymousNameLookup assessment.</description>
+    <group>windows,sysmon,wazuh_sca,</group>
+  </rule>
+</group>
+
+<group name="local,windows,">
+  <rule id="100119" level="0">
+    <if_sid>92021</if_sid>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1\.0\\powershell\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\Program Files \(x86\)\\ossec-agent\\wazuh-agent\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">^powershell secedit /export /cfg \$env:TEMP\\secpol\.cfg; Get-Content \$env:TEMP\\secpol\.cfg \| Select-String "(?:LockoutBadCount|MaximumPasswordAge|LockoutDuration|MinimumPasswordAge|MinimumPasswordLength|PasswordHistorySize|ResetLockoutCount)"; Remove-Item \$env:TEMP\\secpol\.cfg$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\SYSTEM$</field>
+    <description>Expected Wazuh Agent security policy inspection and temporary file cleanup.</description>
+    <group>windows,sysmon,wazuh_sca,</group>
+  </rule>
+  <rule id="100120" level="3">
+    <if_sid>92066</if_sid>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\Windows\\SysWOW64\\SecEdit\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1\.0\\powershell\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)^"C:\\Windows\\System32\\SecEdit\.exe" /export /cfg C:\\Windows\\TEMP\\secpol\.cfg$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">^powershell secedit /export /cfg \$env:TEMP\\secpol\.cfg; Get-Content \$env:TEMP\\secpol\.cfg \| Select-String "(?:LockoutBadCount|MaximumPasswordAge|LockoutDuration|MinimumPasswordAge|MinimumPasswordLength|PasswordHistorySize|ResetLockoutCount)"; Remove-Item \$env:TEMP\\secpol\.cfg$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\SYSTEM$</field>
+    <description>Expected SecEdit security policy export through PowerShell.</description>
+    <group>windows,sysmon,wazuh_sca,</group>
+  </rule>
+  <rule id="100121" level="3">
+    <if_sid>92205</if_sid>
+    <field name="win.system.eventID">^11$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\Windows\\(?:SysWOW64|System32)\\WindowsPowerShell\\v1\.0\\powershell\.exe$</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:\\Windows\\SystemTemp\\__PSScriptPolicyTest_[a-z0-9]{8}\.[a-z0-9]{3}\.ps1$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\SYSTEM$</field>
+    <description>Expected PowerShell Script Policy Test file creation in SystemTemp.</description>
+    <group>windows,sysmon,powershell_policy_test,</group>
+  </rule>
+</group>
+
+<group name="local,syscheck,">
+  <rule id="100123" level="3">
+    <if_sid>594</if_sid>
+    <field name="file" type="pcre2">(?i)^HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\W32Time\\(?:Config(?:\\Status)?|SecureTimeLimits(?:\\RunTime)?)$</field>
+    <match type="pcre2">(?m)^Mode: scheduled\r?\nChanged attributes: mtime\r?$</match>
+    <description>Scheduled registry key mtime change only - Windows Time.</description>
+    <group>registry_mtime,</group>
+  </rule>
+  <rule id="100124" level="3">
+    <if_sid>594</if_sid>
+    <field name="file" type="pcre2">(?i)^HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-(?:18|19|21-[0-9]+-[0-9]+-[0-9]+-[0-9]+|90-0-2)$</field>
+    <match type="pcre2">(?m)^Mode: scheduled\r?\nChanged attributes: mtime\r?$</match>
+    <description>Scheduled registry key mtime change only - BAM user settings.</description>
+    <group>registry_mtime,</group>
+  </rule>
+  <rule id="100125" level="5">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/etc/cups/subscriptions\.conf(?:\.O)?$</field>
+    <match type="pcre2">(?m)^Mode: scheduled\r?\nChanged attributes: (?:size,)?(?:inode,)?mtime,md5,sha1,sha256\r?$</match>
+    <description>Scheduled FIM - CUPS subscription state content changed.</description>
+    <group>cups_subscription,</group>
+  </rule>
 </group>

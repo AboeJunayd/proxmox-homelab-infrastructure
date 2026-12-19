@@ -6,6 +6,14 @@ The objective is a usable baseline for attack simulations, detection development
 
 [Sysmon onboarding](sysmon/README.md) · [Rule register and validation](rules/README.md)
 
+## 19 December 2026 · Tuning review
+
+I reviewed 5,253 alerts over seven days. The three most recent Edge file events also exposed a timing issue. The manager timestamp preceded the endpoint timestamp by about 12.4 seconds. I traced the clock drift, configured two Linux guests to use OPNsense and verified synchronization.
+
+[Investigation, measurements and follow-up tests](2026-12-19-tuning.md)
+
+After the final restart, the manager was active and all five agents were connected. I confirmed the levels of all 16 rules from 100110 through 100125 on disk. Live matching and the effect on alert volume remain open.
+
 ## Initial Tuning
 
 | Source rule | Suppression scope |
@@ -35,4 +43,4 @@ These are lab-specific tradeoffs: malicious network logons using listed accounts
 
 Tuning is ongoing. This directory will be updated as testing identifies new noise patterns, detection gaps and hardening opportunities.
 
-On 12 December 2026, all three Windows agents synchronized and produced indexed Sysmon alerts. The rule register covers the registry deletion, PAM, sudo and rootcheck changes. Five FIM rules remain at level 5 for validation.
+On 12 December 2026, all three Windows agents synchronized and produced indexed Sysmon alerts.
