@@ -56,7 +56,7 @@ VLAN 10 contains the administration workstation. Proxmox host management remains
 
 ## Validation Boundaries
 
-On VLAN 60, DHCP, DNS and web access worked. [Isolation checks](docs/infrastructure/validation.md#vlan-60-research) remain open. The seven original backups predate kali01.
+On VLAN 60, DHCP, DNS and web access worked. The seven original backups predate kali01.
 
 Five active Wazuh agents were recorded at the final checkpoint. Specific Nginx and Sysmon ingestion, along with attack detection coverage, still require validation.
 

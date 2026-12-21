@@ -15,18 +15,6 @@ This page summarizes validation recorded during the build and migration. Results
 | Firewall restrictions | Selected connections to private destinations blocked | Tested paths; a complete final flow matrix is not retained |
 | Management networking | Static addressing, default route and dashboard access worked after correction and reboot | Persistence of the management configuration |
 
-## VLAN 60 Research
-
-On 21 December 2026, kali01 received a DHCP lease in the research pool with gateway and resolver `10.10.60.1`. The client resolved `google.com` through that resolver while OPNsense logged blocked web traffic. Web access worked after the HTTP and HTTPS rules were added. The client also retrieved APT package indexes.
-
-The initial host review found no listening TCP sockets. AppArmor had no loaded policies and the local nftables ruleset was empty. Clock synchronization was unconfirmed.
-
-Open checks:
-
-- Verify denied connections in both directions between Research and the other lab zones. Match each result to the corresponding firewall log.
-- Verify that upstream management and the OPNsense administration interface remain inaccessible from Research.
-- Confirm the baseline snapshot and a separate backup for kali01. The original seven archives predate this VM.
-
 ## Security Monitoring
 
 Five Wazuh agents were active at the final checkpoint:
@@ -59,18 +47,7 @@ This checkpoint confirms agent connectivity at capture time. Specific log ingest
 
 VM backups were created on 22 November, before the final management persistence correction on 23 November. Updated backups of changed systems are needed for a current recovery baseline.
 
-## Open Validation Items
-
-| Item | Evidence needed |
-|---|---|
-| Nginx ingestion | Correlate a controlled request with its local access-log entry and corresponding Wazuh record |
-| Sysmon ingestion | Identify a known endpoint event and its matching Wazuh record |
-| Detection behavior | Define test activity, expected detection and observed result, including a negative control |
-| Final firewall policy | Pair applied rules with allowed and denied connection tests and matching firewall logs |
-| IPv6 isolation | Establish the IPv6 configuration and test the intended restrictions |
-| Recovery | Restore a VM in isolation and verify its required services |
-
-## Evidence Scope
+---
 
 This summary is based on retained build notes and completion confirmations. Selected screenshots and outputs will be added to support the documented checkpoints.
 
