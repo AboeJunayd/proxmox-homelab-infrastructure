@@ -2,7 +2,7 @@
 
 [Back to project overview](../../README.md)
 
-OPNsense controls routed traffic between the five lab VLANs and provides restricted outbound connectivity.
+OPNsense controls routed traffic between the six lab VLANs and provides restricted outbound connectivity.
 
 ## Policy Structure
 
@@ -33,6 +33,21 @@ Rules are stateful: return traffic matching an established state does not requir
 This is a service-level summary. It does not reproduce every rule, alias or AD port definition.
 
 Agent enrollment is separate from ongoing Wazuh agent communication.
+
+## VLAN 60 policy
+
+The floating IPv4 rule `Block_Internal_to_RESEARCH` blocks new connections to the research subnet from LAN, MANAGEMENT, SERVERS, WORKSTATIONS, SECURITY and DMZ. The following table describes the intended inbound rules on RESEARCH in evaluation order. Dnsmasq manages DHCP exceptions separately.
+
+| Order | Action | Destination | Protocol |
+|---|---|---|---|
+| 1 | Pass | RESEARCH address | IPv4 TCP/UDP 53 |
+| 2 | Block | This Firewall | All IPv4 |
+| 3 | Block | PRIVATE_NETWORKS | All IPv4 |
+| 4 | Block | Any | All IPv6 |
+| 5 | Pass | Outside PRIVATE_NETWORKS | IPv4 TCP 80 |
+| 6 | Pass | Outside PRIVATE_NETWORKS | IPv4 TCP 443 |
+
+The pass rules use RESEARCH network as source. The DNS exception comes before both IPv4 blocks so clients can query Unbound. The web rules exclude RFC 1918 destinations, but do not limit traffic to update servers or guarantee that every destination is public. Automatic WAN source NAT includes RESEARCH. Firewall policy determines which connections may leave.
 
 ## Private Network Restrictions
 

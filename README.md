@@ -2,7 +2,7 @@
 
 A segmented Windows and Linux lab built to develop practical security operations skills through controlled testing, investigation and troubleshooting.
 
-**Operational baseline: 7 virtual machines across 5 VLANs.**
+**Operational baseline: 8 virtual machines across 6 VLANs.**
 
 ## Architecture
 
@@ -20,6 +20,8 @@ flowchart TD
     LAB --- WORK["VLAN 30 · Workstations"]
     LAB --- SEC["VLAN 40 · Security"]
     LAB --- DMZ["VLAN 50 · DMZ"]
+    LAB --- RES["VLAN 60 · Research"]
+    RES --- KALI["kali01 · Kali Linux"]
 
     MGMT --- XU["Xubuntu"]
     SERV --- DC["DC01 · AD DS / DNS"]
@@ -37,6 +39,7 @@ flowchart TD
 | 30 | Workstations | 10.10.30.0/24 | Two domain-joined Windows 11 clients |
 | 40 | Security | 10.10.40.0/24 | Wazuh manager, indexer and dashboard |
 | 50 | DMZ | 10.10.50.0/24 | Ubuntu Server running Nginx |
+| 60 | Research | 10.10.60.0/24 | kali01 — Kali Linux 2026.3 |
 
 OPNsense controls routed traffic between zones through service-specific firewall exceptions. The web service is internal, with no public port forward.
 
@@ -44,7 +47,7 @@ VLAN 10 contains the administration workstation. Proxmox host management remains
 
 ## Key Results
 
-- Migrated the original flat network into five functional VLANs.
+- Migrated the flat network into five VLANs, then added VLAN 60 for research.
 - Established Active Directory, DNS and two domain-joined workstations.
 - Connected three Windows and two Linux endpoints to Wazuh.
 - Validated selected domain services, internal web access and network restrictions.
@@ -52,6 +55,8 @@ VLAN 10 contains the administration workstation. Proxmox host management remains
 - Created seven VM backups, a Proxmox configuration backup and an OPNsense export.
 
 ## Validation Boundaries
+
+On VLAN 60, DHCP, DNS and web access worked. [Isolation checks](docs/infrastructure/validation.md#vlan-60-research) remain open. The seven original backups predate kali01.
 
 Five active Wazuh agents were recorded at the final checkpoint. Specific Nginx and Sysmon ingestion, along with attack detection coverage, still require validation.
 

@@ -2,7 +2,7 @@
 
 [Back to project overview](../../README.md)
 
-The lab uses five functional VLANs behind OPNsense. Proxmox provides virtual switching; OPNsense provides inter-VLAN routing, firewall controls and outbound NAT.
+The lab uses six functional VLANs behind OPNsense. Proxmox provides virtual switching; OPNsense provides inter-VLAN routing, firewall controls and outbound NAT.
 
 ## Virtual Switching
 
@@ -27,23 +27,24 @@ Traffic between different VLANs passes through OPNsense. Traffic within the same
 | 30 | Workstations | 10.10.30.0/24 | 10.10.30.1 |
 | 40 | Security | 10.10.40.0/24 | 10.10.40.1 |
 | 50 | DMZ | 10.10.50.0/24 | 10.10.50.1 |
+| 60 | Research | 10.10.60.0/24 | 10.10.60.1 |
 
-Infrastructure hosts use static addresses. Windows workstations receive DHCP leases.
+Infrastructure hosts use static addresses. Windows workstations and kali01 receive DHCP leases.
 
 VLAN 60 was reserved during planning and is outside the implemented baseline.
 
 ## DHCP
 
-Dnsmasq on OPNsense provides DHCP for the workstation VLAN.
+Dnsmasq on OPNsense serves two IPv4 pools.
 
-| Setting | Value |
-|---|---|
-| Address pool | 10.10.30.100–10.10.30.200 |
-| Default gateway | 10.10.30.1 |
-| DNS server | 10.10.20.10 — DC01 |
-| Domain suffix | ad.kcprojects.test |
+| Setting | WORKSTATIONS (30) | RESEARCH (60) |
+|---|---|---|
+| Address pool | 10.10.30.100–10.10.30.200 | 10.10.60.100–10.10.60.200 |
+| Default gateway | 10.10.30.1 | 10.10.60.1 |
+| DNS server | 10.10.20.10 — DC01 | 10.10.60.1 — Unbound |
+| Domain suffix | ad.kcprojects.test | research.internal |
 
-Clients use AD DNS to support domain discovery, authentication and Group Policy.
+Windows clients use AD DNS for domain discovery, authentication and Group Policy. The research workstation queries its gateway directly. Its search suffix does not enforce isolation.
 
 ## DNS Resolution
 
@@ -51,7 +52,7 @@ Clients use AD DNS to support domain discovery, authentication and Group Policy.
 |---|---|
 | Windows workstations | DC01 at 10.10.20.10 |
 | DC01 external queries | Forwarded to OPNsense at 10.10.20.1 |
-| Management, security and DMZ hosts | Their local OPNsense gateway |
+| Management, security, DMZ and research hosts | Their local OPNsense gateway |
 | AD-zone queries received by OPNsense | Forwarded specifically to DC01 |
 
 Unbound provides DNS on port 53. Dnsmasq supplies local DNS registration on port 53053 behind Unbound; endpoints do not query that port directly.

@@ -15,14 +15,19 @@ The lab provides identity, application and monitoring services for controlled se
 | WIN11-02 | Domain-joined Windows 11 workstation | 30 | DHCP |
 | wazuh01 | Ubuntu Server — Wazuh all-in-one | 40 | 10.10.40.40 |
 | ubuntu-web01 | Ubuntu Server — Nginx | 50 | 10.10.50.20 |
+| kali01 | Kali Linux 2026.3 — research workstation | 60 | DHCP |
 
 The management VM appears as `xubuntu-vm` in Wazuh. Windows workstation addresses are DHCP leases and may change.
+
+### Research workstation
+
+VM 107 has 4 vCPUs, 8 GiB RAM and an 80 GiB disk. Its single VirtIO adapter connects to `vmbr1` with VLAN tag 60. The VM has no direct attachment to the upstream bridge. OPNsense controls routed access.
 
 ## Network Boundaries
 
 - **vmbr0** connects the physical interface, OPNsense WAN and Proxmox host management to the upstream network.
 - **vmbr1** is an internal VLAN-aware bridge with no physical port or Proxmox host IP.
-- OPNsense carries the five lab VLANs through its internal virtual interface and controls routed traffic between them.
+- OPNsense carries the six lab VLANs through its internal virtual interface and controls routed traffic between them.
 - Endpoint virtual interfaces use the VLAN tag assigned to their workload.
 
 VLAN 10 contains the administration workstation. The hypervisor's own management interface remains on the upstream network, with host firewall controls and Tailscale for remote administration.
