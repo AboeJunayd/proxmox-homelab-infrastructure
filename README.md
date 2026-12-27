@@ -72,6 +72,7 @@ Backup archives passed compression integrity checks. An isolated VM restore has 
 | [Validation](docs/infrastructure/validation.md) | Recorded results and outstanding checks |
 | [Troubleshooting](docs/infrastructure/troubleshooting.md) | DNS and management network investigations |
 | [Wazuh Tuning](docs/wazuh/README.md) | Initial baseline, suppression scope and exported local rules |
+| [Vulnerability Management](docs/vulnerability-management/README.md) | PatchMon pilot, Docker networking and internal TLS |
 | [Security Patching — 2026-12-23](docs/maintenance/2026-12-23-proxmox-security-patching.md) | Hypervisor upgrade, security patches and post-reboot validation |
 
 ## Next Steps
