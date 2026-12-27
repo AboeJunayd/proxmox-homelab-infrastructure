@@ -29,8 +29,12 @@ Rules are stateful: return traffic matching an established state does not requir
 | Five monitored endpoints | Wazuh | TCP 1514 | Agent communication |
 | Servers, security and DMZ hosts | Their local gateway | DNS and ICMP | Name resolution and gateway checks |
 | Lab zones | Internet destinations | TCP 443, after preceding restrictions | Restricted outbound connectivity |
+| Selected Linux hosts | Internet destinations | TCP 80/443 (WEB_PORTS), after preceding restrictions | Package repository access |
+| Management workstation | PatchMon | TCP 22 and 443 | SSH, dashboard and agent communication |
+| Management workstation | Web01 | TCP 443 | HTTPS application access |
+| Web01, Windows workstations and DC01 | PatchMon | TCP 443 | Agent communication |
 
-This is a service-level summary. It does not reproduce every rule, alias or AD port definition.
+This is a service-level summary. It does not reproduce every rule, alias or AD port definition. The December 27 [PatchMon deployment](../vulnerability-management/patchmon-deployment.md) records additional exceptions and transport validation. `WEB_PORTS` contains only TCP ports 80 and 443; the rules using it follow the private-network block. The Windows-to-Web01 HTTPS path was recommended after the server redirect change but was not separately validated.
 
 Agent enrollment is separate from ongoing Wazuh agent communication.
 
@@ -71,7 +75,7 @@ Correcting the rule order restored GUI access. This demonstrated why troubleshoo
 
 ![OPNsense SECURITY VLAN interface rules](../../screenshots/firewall/security-vlan-rules.png)
 
-*Manual IPv4 interface rules for VLAN 40: allow gateway ICMP and DNS, block other private destinations, then permit outbound HTTPS. Automatically generated rules are collapsed. This screenshot documents configuration; enforcement requires separate connection tests and firewall logs.*
+*Historical manual IPv4 interface rules for VLAN 40 (before PatchMon rollout): allow gateway ICMP and DNS, block other private destinations, then permit outbound HTTPS. Automatically generated rules are collapsed. This screenshot records the earlier configuration; internet egress for selected Linux hosts was later expanded to TCP 80/443, and agent access to PatchMon was introduced. Enforcement requires separate connection tests and firewall logs.*
 
 ## Validation
 
@@ -99,3 +103,4 @@ The historical flat-LAN screenshot is excluded because it does not represent the
 
 - [Infrastructure Architecture](architecture.md)
 - [Network Design](network-design.md)
+

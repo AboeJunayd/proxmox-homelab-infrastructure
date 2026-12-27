@@ -31,7 +31,7 @@ Traffic between different VLANs passes through OPNsense. Traffic within the same
 
 Infrastructure hosts use static addresses. Windows workstations and kali01 receive DHCP leases.
 
-VLAN 60 was reserved during planning and is outside the implemented baseline.
+VLAN 60 is implemented for kali01 and DFIR01. Its research isolation policy is documented separately in [Firewall Configuration](firewall-configuration.md).
 
 ## DHCP
 
@@ -65,7 +65,7 @@ The internal record `lab.ad.kcprojects.test` resolves to the Nginx server at `10
 
 OPNsense permits required service paths between zones and restricts other private-network access. Selected outbound internet access uses NAT through the WAN interface.
 
-The DMZ hosts an internal web service. No public inbound port forward is configured for Nginx or Wazuh.
+The DMZ hosts an internal web service. No public inbound port forward is configured for Nginx or Wazuh. PatchMon resides at 10.10.40.41 in VLAN 40; approved agents in the other operational VLANs connect to it over TCP 443. See [PatchMon deployment](../vulnerability-management/patchmon-deployment.md) for the tested flows and trust configuration.
 
 VLAN separation establishes network boundaries; firewall policy determines which routed connections are permitted. Endpoint firewalls remain relevant within each VLAN.
 
@@ -93,3 +93,4 @@ This sequence helped isolate failures while retaining a recovery path.
 
 - [Infrastructure Architecture](architecture.md)
 - [Firewall Configuration](firewall-configuration.md)
+

@@ -16,6 +16,8 @@ The lab provides identity, application and monitoring services for controlled se
 | wazuh01 | Ubuntu Server — Wazuh all-in-one | 40 | 10.10.40.40 |
 | ubuntu-web01 | Ubuntu Server — Nginx | 50 | 10.10.50.20 |
 | kali01 | Kali Linux 2026.3 — research workstation | 60 | DHCP |
+| DFIR01 | Windows 11 Pro — forensic analysis workstation | 60 | Research subnet |
+| patchmon01 | Ubuntu Server 24.04.5 LTS — PatchMon | 40 | 10.10.40.41 |
 
 The management VM appears as `xubuntu-vm` in Wazuh. Windows workstation addresses are DHCP leases and may change.
 
@@ -50,6 +52,8 @@ Wazuh runs its manager, indexer and dashboard on one VM. Five agents cover DC01,
 
 Agent connectivity is established. Specific log-source ingestion and detection behavior require separate validation.
 
+PatchMon 2.1.8 runs in Docker Compose on a separate Ubuntu VM in VLAN 40. An Nginx reverse proxy provides HTTPS, with PostgreSQL and Redis on a dedicated internal Docker network. Seven Linux and Windows hosts report to PatchMon; the research VMs and physical hypervisor are excluded. The [vulnerability management documentation](../vulnerability-management/README.md) records deployment and validation.
+
 ## Design Decisions
 
 | Decision | Reason |
@@ -59,6 +63,7 @@ Agent connectivity is established. Specific log-source ingestion and detection b
 | Keep console recovery available | Recover guest networking without depending on the affected management path |
 | Use one Wazuh VM | Limit operational complexity while establishing telemetry |
 | Keep Nginx internal | Provide a repeatable application test target without public publishing |
+| Centralize patch management in VLAN 40 | Permit agent reporting across zones with specific TCP 443 exceptions |
 
 ## Constraints
 
@@ -72,3 +77,4 @@ Backup archive integrity has been checked. An isolated restore and application r
 
 - [Network Design](network-design.md)
 - [Firewall Configuration](firewall-configuration.md)
+
