@@ -25,4 +25,4 @@ I separated administrative and standard domain accounts, organized systems using
 
 I migrated the lab from a flat network to six VLANs, restored stable management connectivity and verified selected domain, web and monitoring paths. The physical host and sole DC remain single points of failure.
 
-[Network design](network-design.md) · [Firewall policy](firewall-configuration.md) · [Troubleshooting](troubleshooting.md) · [Validation and backups](validation.md)
+[Network design](network-design.md) · [Firewall policy](firewall-configuration.md)
