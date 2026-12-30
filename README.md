@@ -1,8 +1,6 @@
 # Proxmox Cybersecurity Homelab
 
-I built this lab to investigate security events and test infrastructure changes across Windows and Linux. It runs on one Proxmox host, so a failed update can take down my firewall, domain controller and monitoring at the same time.
-
-**10 virtual machines · 6 VLANs · 1 physical host**
+I built this homelab to develop hands-on experience in security engineering, infrastructure automation, threat detection and vulnerability management across Windows and Linux environments.
 
 [**Vulnerability Operations**](docs/vulnops/README.md) · [Wazuh and Sysmon](docs/wazuh/README.md)
 
