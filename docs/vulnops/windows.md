@@ -8,4 +8,3 @@ DC01 has its own local scheduled maintenance and daily audit, with AD and DNS ch
 
 ![DC01 update inventory](../../screenshots/vulnerability-management/dc01-pre-install-audit.webp)
 
-The DC01 local scripts are not included in the source export.
