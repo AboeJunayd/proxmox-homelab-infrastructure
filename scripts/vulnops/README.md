@@ -1,6 +1,6 @@
 # Maintenance source files
 
-[Vulnerability Operations](../../docs/vulnops/README.md) · [Test record](../../docs/vulnops/validation.md)
+[Vulnerability Operations](../../docs/vulnops/README.md)
 
 I collected these files from the installed hosts on 30 December 2026. I normalized pasted whitespace and removed terminal prompts and repeated output. I kept the original logic, including the lab VM names, IDs, test domain, filesystem paths and service dependencies. These are review copies for this lab. File permissions and task credentials are outside the export.
 

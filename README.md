@@ -4,7 +4,7 @@ I built this lab to investigate security events and test infrastructure changes 
 
 **10 virtual machines · 6 VLANs · 1 physical host**
 
-[**Vulnerability Operations**](docs/vulnops/README.md) · [Test results](docs/vulnops/validation.md) · [Wazuh and Sysmon](docs/wazuh/README.md)
+[**Vulnerability Operations**](docs/vulnops/README.md) · [Wazuh and Sysmon](docs/wazuh/README.md)
 
 ## Architecture
 
@@ -53,11 +53,9 @@ VLAN 10 contains the administration workstation. Proxmox host management remains
 
 ### Vulnerability Operations
 
-When a new advisory meant checking each host individually, I deployed PatchMon for a central view of missing updates. I verified the first web server inventory against APT, then automated the parts that still needed me at the console — starting idle VMs, checking dependencies, rebooting and verifying recovery.
+I deployed PatchMon for centralized patch visibility and automated maintenance across Proxmox, OPNsense, Linux and Windows using Bash, Python, PowerShell and native schedulers.
 
-- [Design and maintenance schedule](docs/vulnops/README.md) covers the host, firewall, permanent servers and on-demand guests.
-- [Web server pilot](docs/vulnops/cases/2026-12-27-web01-patch-pilot.md) shows how I verified the drop from 135 outstanding packages to zero.
-- [Maintenance tests](docs/vulnops/validation.md) separate operator-triggered runs, automated recovery and pending calendar runs.
+[Explore the project](docs/vulnops/README.md) · [Automation scripts](scripts/vulnops/README.md)
 
 ### Monitoring and detection
 

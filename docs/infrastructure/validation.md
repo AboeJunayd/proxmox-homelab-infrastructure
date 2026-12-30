@@ -49,6 +49,6 @@ VM backups were created on 22 November, before the final management persistence 
 
 ---
 
-I keep subsequent [maintenance and recovery checks](../vulnops/validation.md) with the patching project so the November baseline stays identifiable.
+See [Vulnerability Operations](../vulnops/README.md) for the maintenance project.
 
 No complete detection coverage, exhaustive network isolation test or successful disaster recovery exercise is claimed.
