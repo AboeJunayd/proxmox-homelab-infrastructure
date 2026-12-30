@@ -1,12 +1,15 @@
-# Automated guest maintenance
+# Guest orchestration
 
-[Overview](README.md) · [Python orchestrator](../../scripts/vulnops/proxmox/guest-maintenance.py)
+[Overview](README.md) · [Python source](../../scripts/vulnops/proxmox/guest-maintenance.py)
 
-Every Saturday at 03:00, Proxmox starts and maintains idle guests sequentially: Web01, Kali and both Windows 11 clients.
+I maintain Web01, Kali and both Windows workstations sequentially. The orchestrator uses a host lock, asynchronous QEMU Guest Agent execution, JSON exit codes and bounded guest-operation timeouts.
 
-1. Verify VM identity and power state; skip running VMs.
-2. Start the guest and perform health checks.
-3. Install approved updates and reboot if required.
-4. Validate recovery and gracefully shut down the guest.
+| Profile | Maintenance |
+|---|---|
+| Ubuntu | APT upgrade with new dependencies |
+| Kali | Distribution upgrade without package removals |
+| Windows | PowerShell with approved Windows Update classifications |
 
-Failed checks abort maintenance without forcing the VM off. DFIR01 is excluded from automation.
+Linux boot IDs and Windows last boot timestamps confirm a requested reboot. Post-maintenance checks cover package state, services or workstation domain health; Windows also requires an audit with zero approved updates.
+
+I added a 60-second settling period after a Windows guest-agent call failed following reboot. A separate transient AD secure-channel failure passed on retry; no trust repair was established.

@@ -2,9 +2,9 @@
 
 [Vulnerability Operations](../../docs/vulnops/README.md)
 
-I collected these files from the installed hosts on 30 December 2026. I normalized pasted whitespace and removed terminal prompts and repeated output. I kept the original logic, including the lab VM names, IDs, test domain, filesystem paths and service dependencies. These are review copies for this lab. File permissions and task credentials are outside the export.
+These source files were collected from the installed hosts on 30 December 2026. Original logic and lab-specific identifiers are retained; terminal output, secrets and runtime logs are excluded.
 
-> **Operational impact.** The host script can shut down every guest and power off the server. The Python option `--test-reboot` still performs package installation. The Windows worker can accept license terms and install approved updates without prompting. I keep secrets, enrollment commands and runtime logs out of the repository.
+> **Operational impact:** These scripts can install updates, reboot guests and shut down the host. `--test-reboot` also installs packages. Review before running.
 
 ## Proxmox node
 
@@ -14,8 +14,6 @@ I collected these files from the installed hosts on 30 December 2026. I normaliz
 | [dc01-maintenance-guard.sh](proxmox/dc01-maintenance-guard.sh) | `/usr/local/sbin/`, reads DC01 state before the host update path stops guests |
 | [guest-maintenance.py](proxmox/guest-maintenance.py) | `/usr/local/sbin/`, sequential on-demand VM orchestration |
 | [windows-guest-patch.ps1](proxmox/windows-guest-patch.ps1) | `/usr/local/sbin/`, loaded by Python and executed inside each Windows client |
-
-The Windows worker resides on Proxmox. It targets the two domain members. DC01 uses separate local PowerShell scripts and scheduled tasks (see below).
 
 | systemd job | Trigger | Service |
 |---|---|---|

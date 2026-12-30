@@ -1,12 +1,16 @@
 # Proxmox Cybersecurity Homelab
 
-I built this homelab to develop hands-on experience in security engineering, infrastructure automation, threat detection and vulnerability management across Windows and Linux environments.
+I built this homelab to develop hands-on experience in security engineering, infrastructure automation, threat detection and vulnerability management across Windows and Linux.
 
-[**Vulnerability Operations**](docs/vulnops/README.md) · [Wazuh and Sysmon](docs/wazuh/README.md)
+## Projects
+
+| Project | Focus |
+|---|---|
+| [Infrastructure](docs/infrastructure/architecture.md) | Proxmox, OPNsense, VLAN segmentation and Active Directory |
+| [Vulnerability Operations](docs/vulnops/README.md) | Centralized patch visibility and automated maintenance |
+| [Security Monitoring](docs/wazuh/README.md) | Wazuh, Sysmon and alert tuning |
 
 ## Architecture
-
-Proxmox VE hosts the environment. OPNsense provides routing, firewall controls and outbound connectivity through a VLAN-aware internal bridge.
 
 ```mermaid
 flowchart TD
@@ -32,41 +36,6 @@ flowchart TD
     DMZ --- WEB["Nginx"]
 ```
 
-*Lines show network attachment. Inter-VLAN access is controlled by OPNsense firewall policy.*
+OPNsense controls routed access between VLANs. Nginx is an internal application target; Kali and DFIR01 occupy the research network.
 
-| VLAN | Zone | Subnet | Workloads |
-|---|---|---|---|
-| 10 | Management | 10.10.10.0/24 | Xubuntu administration workstation |
-| 20 | Servers | 10.10.20.0/24 | Windows Server 2025 — AD DS and DNS |
-| 30 | Workstations | 10.10.30.0/24 | Two domain-joined Windows 11 clients |
-| 40 | Security | 10.10.40.0/24 | Wazuh manager, indexer and dashboard, plus PatchMon |
-| 50 | DMZ | 10.10.50.0/24 | Ubuntu Server running Nginx |
-| 60 | Research | 10.10.60.0/24 | kali01 — Kali Linux 2026.3, DFIR01 — Windows 11 |
-
-OPNsense controls routed traffic between zones through service-specific firewall exceptions. The web service is internal, with no public port forward.
-
-VLAN 10 contains the administration workstation. Proxmox host management remains on the upstream network, protected by host firewall controls and accessed remotely through Tailscale.
-
-## Engineering projects
-
-### Vulnerability Operations
-
-I deployed PatchMon for centralized patch visibility and automated maintenance across Proxmox, OPNsense, Linux and Windows using Bash, Python, PowerShell and native schedulers.
-
-[Explore the project](docs/vulnops/README.md) · [Automation scripts](scripts/vulnops/README.md)
-
-### Monitoring and detection
-
-I connected five endpoints to Wazuh and [indexed 73 Sysmon alerts from three Windows hosts](docs/wazuh/sysmon/README.md) in a 30-minute sample. My [tuning investigation](docs/wazuh/2026-12-19-tuning.md) started with a timing discrepancy between Windows and Wazuh. The [rule register](docs/wazuh/rules/README.md) records the scope and risks of each exception. Coverage of other event types and end-to-end Nginx ingestion still need separate tests.
-
-## Infrastructure records
-
-| Record | What I checked |
-|---|---|
-| [Architecture](docs/infrastructure/architecture.md) | Workloads, startup dependencies and single points of failure |
-| [Network design](docs/infrastructure/network-design.md) | Migration from a flat network to five VLANs, then a sixth for research, with DNS and DHCP paths |
-| [Firewall configuration](docs/infrastructure/firewall-configuration.md) | Intended service paths and tested restrictions, including research network egress |
-| [Troubleshooting](docs/infrastructure/troubleshooting.md) | DNS forwarding, firewall rule order and a Netplan conflict that broke management access after reboot |
-| [Validation and backups](docs/infrastructure/validation.md) | Domain services, web access, monitoring and the limits of archive checks |
-
-The seven original VM backups predate both research machines and PatchMon. I later backed up DC01 separately before patching. I have yet to demonstrate recovery in an isolated restore test.
+[Automation source files](scripts/vulnops/README.md)
