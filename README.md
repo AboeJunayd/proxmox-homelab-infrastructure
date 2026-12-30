@@ -82,6 +82,7 @@ Backup archives passed compression integrity checks. An isolated VM restore has 
 | [Vulnerability Management](docs/vulnerability-management/README.md) | PatchMon deployment, PKI, seven-host enrollment and validated Web01 patch pilot |
 | [Security Patching — 2026-12-23](docs/maintenance/2026-12-23-proxmox-security-patching.md) | Hypervisor upgrade, security patches and post-reboot validation |
 | [Proxmox Maintenance Automation](docs/maintenance/2026-12-30-proxmox-maintenance-automation.md) | Automated shutdown, patching, reboot, guest recovery and systemd scheduling |
+| [OPNsense Maintenance Automation](docs/maintenance/2026-12-30-opnsense-maintenance-automation.md) | Weekly firmware maintenance using the native cron scheduler |
 
 ## Next Steps
 
