@@ -24,6 +24,17 @@ As my homelab grew, checking every system manually for missing patches became im
 | [Windows](windows.md) | PowerShell and Windows Update Agent |
 | [Guest orchestration](orchestration.md) | Python and QEMU Guest Agent |
 
+## Automated Maintenance Workflow
+
+A weekly systemd timer triggers the Python orchestrator on Proxmox. It processes idle VMs sequentially through the QEMU Guest Agent.
+
+- **Pre-check:** verify VM identity and state; skip running VMs to avoid interrupting active sessions.
+- **Patch:** start the VM, check its health and install approved updates using native OS tools.
+- **Recovery:** perform a controlled reboot when required and validate service and package health.
+- **Completion:** gracefully shut down the VM and continue to the next guest. If a check fails, abort without forcing the affected VM off.
+
+[Orchestration details](orchestration.md) · [Python source](../../scripts/vulnops/proxmox/guest-maintenance.py)
+
 ## Maintenance schedule
 
 ![Weekly maintenance schedule](diagrams/weekly-schedule.svg)
