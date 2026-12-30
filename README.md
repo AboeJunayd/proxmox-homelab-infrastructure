@@ -57,6 +57,7 @@ VLAN 10 contains the administration workstation. Proxmox host management remains
 - Created seven VM backups, a Proxmox configuration backup and an OPNsense export.
 - Deployed PatchMon across seven Linux and Windows hosts with an internal CA and a dedicated TLS reverse proxy.
 - Validated a complete Web01 patch run: 135 outstanding APT updates reduced to zero, with service recovery after reboot.
+- Implemented and validated automated Proxmox maintenance with graceful guest shutdown, kernel upgrade, host reboot and guest recovery.
 
 ## Validation Boundaries
 
@@ -80,6 +81,7 @@ Backup archives passed compression integrity checks. An isolated VM restore has 
 | [Wazuh Tuning](docs/wazuh/README.md) | Initial baseline, suppression scope and exported local rules |
 | [Vulnerability Management](docs/vulnerability-management/README.md) | PatchMon deployment, PKI, seven-host enrollment and validated Web01 patch pilot |
 | [Security Patching — 2026-12-23](docs/maintenance/2026-12-23-proxmox-security-patching.md) | Hypervisor upgrade, security patches and post-reboot validation |
+| [Proxmox Maintenance Automation](docs/maintenance/2026-12-30-proxmox-maintenance-automation.md) | Automated shutdown, patching, reboot, guest recovery and systemd scheduling |
 
 ## Next Steps
 
