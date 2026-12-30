@@ -36,8 +36,24 @@ A weekly systemd timer triggers the Python orchestrator on Proxmox. It processes
 
 [Orchestration details](orchestration.md) · [Python source](../../scripts/vulnops/proxmox/guest-maintenance.py)
 
+## Troubleshooting
+
+| Issue | Investigation and resolution |
+|---|---|
+| Guest shutdown timeouts | Checked Proxmox task logs and enabled the guest agents on Ubuntu and OPNsense; repeated graceful shutdowns without forced stops. |
+| Proxmox lock inheritance | Traced the inherited file descriptor with `fuser`, `lslocks` and `ps`; used `flock --close` to prevent QEMU from retaining the maintenance lock. |
+| Windows Update TLS failure | Reproduced the Schannel revocation error with curl; firewall logs showed blocked HTTP traffic. Allowed TCP 80/443 after private-network restrictions without disabling certificate validation. |
+| Windows reboot stabilization | A guest-agent call failed after a confirmed reboot. Added a 60-second settling period and repeated readiness checks. |
+| AD secure channel | A workstation's initial secure-channel check failed but a subsequent check passed. Retained the retry and fail-closed health check rather than assuming trust repair. |
+
 ## Maintenance schedule
 
 ![Weekly maintenance schedule](diagrams/weekly-schedule.svg)
 
-DFIR01 remains manual to avoid changing the forensic environment during investigations. The recurring schedules are configured; long-term unattended operation is not yet established.
+## Maintenance boundaries
+
+- DFIR01 remains manual to preserve the forensic environment during investigations.
+- [Wazuh stack upgrades and Docker images](linux.md) follow separate release cycles.
+- [OPNsense major upgrades](opnsense.md) require manual supervision.
+
+The recurring schedules are configured; long-term unattended operation is not yet established.

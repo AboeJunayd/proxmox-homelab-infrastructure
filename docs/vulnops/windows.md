@@ -8,3 +8,4 @@ DC01 has a dedicated [maintenance controller](../../scripts/vulnops/windows/dc01
 
 ![DC01 update inventory](../../screenshots/vulnerability-management/dc01-pre-install-audit.webp)
 
+Before the first DC01 patch installation, I created a Proxmox VM backup and a separate Windows System State backup. The VM archive passed `vma verify` and SHA-256 verification; Windows reported successful system state backup completion. No isolated restore or AD recovery test was performed.

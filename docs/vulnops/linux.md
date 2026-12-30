@@ -10,4 +10,4 @@ Permanent Linux guests receive daily security updates through unattended-upgrade
 | wazuh01 | Thursday 03:00 |
 | patchmon01 | Friday 03:00 |
 
-The workflow checks package consistency and respects the reboot window. Docker image upgrades are managed separately.
+The workflow checks package consistency and respects the reboot window. On wazuh01, I hold `wazuh-manager`, `wazuh-indexer`, `wazuh-dashboard` and `filebeat` so monitoring-stack upgrades receive separate review. On patchmon01, OS maintenance includes Docker runtime packages; Compose image upgrades are managed separately.
