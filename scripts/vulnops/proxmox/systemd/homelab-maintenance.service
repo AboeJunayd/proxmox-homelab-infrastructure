@@ -1,0 +1,9 @@
+[Unit]
+Description=Automated Proxmox Homelab Maintenance
+Wants=network-online.target
+After=network-online.target pve-guests.service homelab-postboot.service
+
+[Service]
+Type=oneshot
+ExecStart=/root/homelab-maintenance.sh --update
+TimeoutStartSec=infinity

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1060" viewBox="0 0 1120 1060" role="img" aria-labelledby="title description" font-family="Arial, Liberation Sans, sans-serif">
+<title id="title">Automated Maintenance Workflow</title>
+<desc id="description">For each on-demand VM, validate its identity and initial state, start only stopped guests, poll an asynchronous process, handle an optional reboot, verify health and shut down gracefully. A failure stops the queue.</desc>
+<defs>
+<marker id="arr495f71" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#495f71"/></marker>
+<marker id="arr006c63" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#006c63"/></marker>
+<marker id="arr245891" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#245891"/></marker>
+<marker id="arr93551c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#93551c"/></marker>
+<marker id="arr993d38" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#993d38"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="1058" rx="20" fill="#ffffff" stroke="#ccd8e1" stroke-width="1.5"/>
+<rect x="40" y="32" width="7" height="10" rx="2" fill="#9cbbb8" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="28" width="7" height="14" rx="2" fill="#006c63" stroke="none" stroke-width="1.5"/>
+<rect x="64" y="24" width="7" height="18" rx="2" fill="#9cbbb8" stroke="none" stroke-width="1.5"/>
+<text x="88" y="42" font-size="16" fill="#006c63" font-weight="700" text-anchor="start" letter-spacing="1.8">VULNOPS     /     02</text>
+<text x="1080" y="42" font-size="16" fill="#495f71" font-weight="700" text-anchor="end" letter-spacing="1.2">PROXMOX HOMELAB     •     DEC 2026</text>
+<text x="40" y="98" font-size="38" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">Automated Maintenance Workflow</text>
+<path d="M40 123 L1080 123" stroke="#ccd8e1" stroke-width="1.5" fill="none"/>
+<text x="40" y="159" font-size="16" fill="#006c63" font-weight="700" text-anchor="start" letter-spacing="1.8">ON-DEMAND GUESTS</text>
+<text x="1080" y="159" font-size="19" fill="#495f71" font-weight="400" text-anchor="end" letter-spacing="0">Python on Proxmox  /  Saturday 03:00</text>
+<rect x="40" y="187" width="614" height="95" rx="14" fill="#f3f6f9" stroke="#ccd8e1" stroke-width="1.5"/>
+<circle cx="82" cy="234" r="23" fill="#245891"/>
+<text x="82" y="241" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>
+<text x="122" y="226" font-size="23" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">Acquire the lock</text>
+<text x="122" y="257" font-size="19" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Read the next VM ID and expected name.</text>
+<rect x="40" y="316" width="614" height="95" rx="14" fill="#f3f6f9" stroke="#ccd8e1" stroke-width="1.5"/>
+<circle cx="82" cy="363" r="23" fill="#245891"/>
+<text x="82" y="370" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle" letter-spacing="0">2</text>
+<text x="122" y="355" font-size="23" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">Check identity and power state</text>
+<text x="122" y="386" font-size="19" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Continue only if the expected VM is stopped.</text>
+<rect x="40" y="445" width="614" height="95" rx="14" fill="#f3f6f9" stroke="#ccd8e1" stroke-width="1.5"/>
+<circle cx="82" cy="492" r="23" fill="#245891"/>
+<text x="82" y="499" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle" letter-spacing="0">3</text>
+<text x="122" y="484" font-size="23" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">Start the VM and check readiness</text>
+<text x="122" y="515" font-size="19" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Wait for the guest agent and capture boot identity.</text>
+<rect x="40" y="574" width="614" height="95" rx="14" fill="#f3f6f9" stroke="#ccd8e1" stroke-width="1.5"/>
+<circle cx="82" cy="621" r="23" fill="#245891"/>
+<text x="82" y="628" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle" letter-spacing="0">4</text>
+<text x="122" y="613" font-size="23" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">Run the OS profile</text>
+<text x="122" y="644" font-size="19" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Poll the PID. Check exit status and output integrity.</text>
+<rect x="40" y="703" width="614" height="95" rx="14" fill="#e8f6f2" stroke="#b3dcd4" stroke-width="1.5"/>
+<circle cx="82" cy="750" r="23" fill="#006c63"/>
+<text x="82" y="757" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle" letter-spacing="0">5</text>
+<text x="122" y="742" font-size="23" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">Is a restart required?</text>
+<text x="122" y="773" font-size="19" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Use the reboot signal from the selected profile.</text>
+<rect x="40" y="832" width="614" height="95" rx="14" fill="#e8f6f2" stroke="#b3dcd4" stroke-width="1.5"/>
+<circle cx="82" cy="879" r="23" fill="#006c63"/>
+<text x="82" y="886" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle" letter-spacing="0">6</text>
+<text x="122" y="871" font-size="23" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">Verify recovery and patch state</text>
+<text x="122" y="902" font-size="19" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Linux health checks or Windows health and audit.</text>
+<path d="M82 282 v30" stroke="#245891" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr245891)"/>
+<path d="M82 411 v30" stroke="#245891" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr245891)"/>
+<path d="M82 540 v30" stroke="#245891" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr245891)"/>
+<path d="M82 669 v30" stroke="#245891" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr245891)"/>
+<path d="M82 798 v30" stroke="#006c63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr006c63)"/>
+<text x="101" y="823" font-size="17" fill="#006c63" font-weight="700" text-anchor="start" letter-spacing="0">No</text>
+<rect x="40" y="961" width="1040" height="68" rx="14" fill="#142f46" stroke="none" stroke-width="1.5"/>
+<path d="M82 927 v30" stroke="#006c63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr006c63)"/>
+<text x="69" y="1003" font-size="21" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="0">7</text>
+<text x="123" y="1004" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="0">Graceful shutdown</text>
+<text x="385" y="1004" font-size="20" fill="#d9e8f6" font-weight="400" text-anchor="start" letter-spacing="0">Confirm stopped. Continue with the next VM or finish the queue.</text>
+<rect x="732" y="187" width="348" height="95" rx="14" fill="#ebf3fc" stroke="#bed3eb" stroke-width="1.5"/>
+<text x="752" y="220" font-size="16" fill="#245891" font-weight="700" text-anchor="start" letter-spacing="1.8">DEFAULT QUEUE</text>
+<text x="752" y="257" font-size="21" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">105   →   107   →   103   →   104</text>
+<rect x="732" y="316" width="348" height="95" rx="14" fill="#fff3e1" stroke="#ead2b1" stroke-width="1.5"/>
+<text x="752" y="354" font-size="22" fill="#93551c" font-weight="700" text-anchor="start" letter-spacing="0">Already running?</text>
+<text x="752" y="386" font-size="20" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Skip this VM. Keep its state.</text>
+<path d="M655 363 H727" stroke="#93551c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr93551c)"/>
+<rect x="732" y="445" width="348" height="224" rx="14" fill="#ffefea" stroke="#eac2ba" stroke-width="1.5"/>
+<text x="752" y="480" font-size="16" fill="#993d38" font-weight="700" text-anchor="start" letter-spacing="1.8">ON FAILURE</text>
+<text x="752" y="518" font-size="22" fill="#993d38" font-weight="700" text-anchor="start" letter-spacing="0">Abort without force</text>
+<text x="752" y="553" font-size="20" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Lock conflict, wrong identity,</text>
+<text x="752" y="581" font-size="20" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">timeout or failed check</text>
+<text x="752" y="621" font-size="19" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Inspect any guest left on</text>
+<text x="752" y="647" font-size="19" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">before resuming the queue.</text>
+<rect x="732" y="703" width="348" height="224" rx="14" fill="#e8f6f2" stroke="#b3dcd4" stroke-width="1.5"/>
+<text x="752" y="739" font-size="16" fill="#006c63" font-weight="700" text-anchor="start" letter-spacing="1.8">RESTART PATH</text>
+<text x="752" y="778" font-size="22" fill="#142f46" font-weight="700" text-anchor="start" letter-spacing="0">Restart and reconnect</text>
+<text x="752" y="813" font-size="20" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">Require a changed boot ID.</text>
+<text x="752" y="851" font-size="20" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">On Windows, wait 60 s</text>
+<text x="752" y="880" font-size="20" fill="#495f71" font-weight="400" text-anchor="start" letter-spacing="0">and check readiness again.</text>
+<path d="M655 754 H727" stroke="#006c63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr006c63)"/>
+<text x="693" y="741" font-size="17" fill="#006c63" font-weight="700" text-anchor="middle" letter-spacing="0">Yes</text>
+<path d="M731 880 H659" stroke="#006c63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr006c63)"/>
+</svg>

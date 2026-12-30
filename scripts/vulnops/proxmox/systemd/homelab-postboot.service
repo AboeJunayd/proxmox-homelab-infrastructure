@@ -1,0 +1,12 @@
+[Unit]
+Description=Homelab Post-Boot Health Check
+Wants=pve-guests.service
+After=pve-guests.service
+
+[Service]
+Type=oneshot
+ExecStart=/root/homelab-maintenance.sh --postboot
+TimeoutStartSec=15min
+
+[Install]
+WantedBy=multi-user.target

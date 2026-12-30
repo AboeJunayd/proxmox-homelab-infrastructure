@@ -1,8 +1,10 @@
 # Proxmox Cybersecurity Homelab
 
-A segmented Windows and Linux lab built to develop practical security operations skills through controlled testing, investigation and troubleshooting.
+I built this lab to investigate security events and test infrastructure changes across Windows and Linux. It runs on one Proxmox host, so a failed update can take down my firewall, domain controller and monitoring at the same time.
 
-**Operational baseline: 10 virtual machines across 6 VLANs.**
+**10 virtual machines · 6 VLANs · 1 physical host**
+
+[**Vulnerability Operations**](docs/vulnops/README.md) · [Test results](docs/vulnops/validation.md) · [Wazuh and Sysmon](docs/wazuh/README.md)
 
 ## Architecture
 
@@ -39,55 +41,36 @@ flowchart TD
 | 10 | Management | 10.10.10.0/24 | Xubuntu administration workstation |
 | 20 | Servers | 10.10.20.0/24 | Windows Server 2025 — AD DS and DNS |
 | 30 | Workstations | 10.10.30.0/24 | Two domain-joined Windows 11 clients |
-| 40 | Security | 10.10.40.0/24 | Wazuh manager, indexer and dashboard; PatchMon |
+| 40 | Security | 10.10.40.0/24 | Wazuh manager, indexer and dashboard, plus PatchMon |
 | 50 | DMZ | 10.10.50.0/24 | Ubuntu Server running Nginx |
-| 60 | Research | 10.10.60.0/24 | kali01 — Kali Linux 2026.3; DFIR01 — Windows 11 |
+| 60 | Research | 10.10.60.0/24 | kali01 — Kali Linux 2026.3, DFIR01 — Windows 11 |
 
 OPNsense controls routed traffic between zones through service-specific firewall exceptions. The web service is internal, with no public port forward.
 
 VLAN 10 contains the administration workstation. Proxmox host management remains on the upstream network, protected by host firewall controls and accessed remotely through Tailscale.
 
-## Key Results
+## Engineering projects
 
-- Migrated the flat network into five VLANs, then added VLAN 60 for research.
-- Established Active Directory, DNS and two domain-joined workstations.
-- Connected three Windows and two Linux endpoints to Wazuh.
-- Validated selected domain services, internal web access and network restrictions.
-- Restored persistent management connectivity after investigating firewall rule order and conflicting Netplan configuration.
-- Created seven VM backups, a Proxmox configuration backup and an OPNsense export.
-- Deployed PatchMon across seven Linux and Windows hosts with an internal CA and a dedicated TLS reverse proxy.
-- Validated a complete Web01 patch run: 135 outstanding APT updates reduced to zero, with service recovery after reboot.
-- Implemented and validated automated Proxmox maintenance with graceful guest shutdown, kernel upgrade, host reboot and guest recovery.
+### Vulnerability Operations
 
-## Validation Boundaries
+When a new advisory meant checking each host individually, I deployed PatchMon for a central view of missing updates. I verified the first web server inventory against APT, then automated the parts that still needed me at the console — starting idle VMs, checking dependencies, rebooting and verifying recovery.
 
-On VLAN 60, DHCP, DNS and web access worked. The seven original backups predate kali01, DFIR01 and patchmon01.
+- [Design and maintenance schedule](docs/vulnops/README.md) covers the host, firewall, permanent servers and on-demand guests.
+- [Web server pilot](docs/vulnops/cases/2026-12-27-web01-patch-pilot.md) shows how I verified the drop from 135 outstanding packages to zero.
+- [Maintenance tests](docs/vulnops/validation.md) separate operator-triggered runs, automated recovery and pending calendar runs.
 
-Five active Wazuh agents were recorded at the final checkpoint. Specific Nginx and Sysmon ingestion, along with attack detection coverage, still require validation.
+### Monitoring and detection
 
-PatchMon enrollment is complete for seven hosts. Independent Windows patch validation, scheduled maintenance policies and alerting remain pending.
+I connected five endpoints to Wazuh and [indexed 73 Sysmon alerts from three Windows hosts](docs/wazuh/sysmon/README.md) in a 30-minute sample. My [tuning investigation](docs/wazuh/2026-12-19-tuning.md) started with a timing discrepancy between Windows and Wazuh. The [rule register](docs/wazuh/rules/README.md) records the scope and risks of each exception. Coverage of other event types and end-to-end Nginx ingestion still need separate tests.
 
-Backup archives passed compression integrity checks. An isolated VM restore has not yet been tested.
+## Infrastructure records
 
-## Documentation
-
-| Document | Contents |
+| Record | What I checked |
 |---|---|
-| [Infrastructure Architecture](docs/infrastructure/architecture.md) | Components, design decisions and constraints |
-| [Network Design](docs/infrastructure/network-design.md) | VLANs, addressing, routing, DNS and DHCP |
-| [Firewall Configuration](docs/infrastructure/firewall-configuration.md) | Required traffic flows and policy structure |
-| [Validation](docs/infrastructure/validation.md) | Recorded results and outstanding checks |
-| [Troubleshooting](docs/infrastructure/troubleshooting.md) | DNS and management network investigations |
-| [Wazuh Tuning](docs/wazuh/README.md) | Initial baseline, suppression scope and exported local rules |
-| [Vulnerability Management](docs/vulnerability-management/README.md) | PatchMon deployment, PKI, seven-host enrollment and validated Web01 patch pilot |
-| [Security Patching — 2026-12-23](docs/maintenance/2026-12-23-proxmox-security-patching.md) | Hypervisor upgrade, security patches and post-reboot validation |
-| [Proxmox Maintenance Automation](docs/maintenance/2026-12-30-proxmox-maintenance-automation.md) | Automated shutdown, patching, reboot, guest recovery and systemd scheduling |
-| [OPNsense Maintenance Automation](docs/maintenance/2026-12-30-opnsense-maintenance-automation.md) | Weekly firmware maintenance using the native cron scheduler |
+| [Architecture](docs/infrastructure/architecture.md) | Workloads, startup dependencies and single points of failure |
+| [Network design](docs/infrastructure/network-design.md) | Migration from a flat network to five VLANs, then a sixth for research, with DNS and DHCP paths |
+| [Firewall configuration](docs/infrastructure/firewall-configuration.md) | Intended service paths and tested restrictions, including research network egress |
+| [Troubleshooting](docs/infrastructure/troubleshooting.md) | DNS forwarding, firewall rule order and a Netplan conflict that broke management access after reboot |
+| [Validation and backups](docs/infrastructure/validation.md) | Domain services, web access, monitoring and the limits of archive checks |
 
-## Next Steps
-
-- Validate a controlled event from its source through to Wazuh.
-- Perform an isolated restore and verify service recovery.
-- Complete PatchMon maintenance policies, alerting and hardening.
-- Develop investigation case studies that reference this infrastructure.
-
+The seven original VM backups predate both research machines and PatchMon. I later backed up DC01 separately before patching. I have yet to demonstrate recovery in an isolated restore test.

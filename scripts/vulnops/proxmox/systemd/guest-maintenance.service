@@ -1,0 +1,9 @@
+[Unit]
+Description=Homelab On-Demand Guest OS Maintenance
+Wants=network-online.target
+After=network-online.target pve-guests.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/guest-maintenance.py
+TimeoutStartSec=infinity

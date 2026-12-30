@@ -27,7 +27,7 @@ Five Wazuh agents were active at the final checkpoint:
 
 Earlier build checkpoints recorded representative endpoint telemetry across all five agents. After migration, agent connectivity was confirmed again.
 
-Agent status establishes connectivity. Each specific log source and detection requires its own end-to-end validation.
+I later verified [indexed Sysmon alerts on all three Windows hosts](../wazuh/sysmon/README.md) on 12 December. Each additional source or detection needs its own test.
 
 ### Agent Connectivity Checkpoint — 27 November 2026
 
@@ -45,10 +45,10 @@ This checkpoint confirms agent connectivity at capture time. Specific log ingest
 | Proxmox configuration archive | Passed `gzip -t` | Archive integrity; host recovery not demonstrated |
 | OPNsense configuration | Export downloaded | Off-host copy and recovery from this export not independently confirmed |
 
-VM backups were created on 22 November, before the final management persistence correction on 23 November. Updated backups of changed systems are needed for a current recovery baseline.
+VM backups were created on 22 November, before the final management persistence correction on 23 November. These seven archives predate kali01, DFIR01 and patchmon01. On 30 December I made a [separate DC01 VM backup and a Windows system state backup](../vulnops/windows.md). Those checks cover one VM.
 
 ---
 
-This summary is based on retained build notes and completion confirmations. Selected screenshots and outputs will be added to support the documented checkpoints.
+I keep subsequent [maintenance and recovery checks](../vulnops/validation.md) with the patching project so the November baseline stays identifiable.
 
 No complete detection coverage, exhaustive network isolation test or successful disaster recovery exercise is claimed.

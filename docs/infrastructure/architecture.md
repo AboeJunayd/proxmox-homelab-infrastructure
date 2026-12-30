@@ -48,11 +48,11 @@ Windows clients use DC01 for DNS. External queries are forwarded from DC01 to OP
 
 Nginx provides an internal web service in the DMZ, allowing client-to-server connectivity and logging to be tested without public exposure.
 
-Wazuh runs its manager, indexer and dashboard on one VM. Five agents cover DC01, both Windows workstations, the management workstation and the web server.
+Wazuh runs its manager, indexer and dashboard on one VM. Five agents were enrolled on DC01, both Windows workstations, the management workstation and the web server.
 
-Agent connectivity is established. Specific log-source ingestion and detection behavior require separate validation.
+I confirmed [Sysmon alert ingestion](../wazuh/sysmon/README.md) on the three Windows hosts. Other sources and detection behavior require separate validation.
 
-PatchMon 2.1.8 runs in Docker Compose on a separate Ubuntu VM in VLAN 40. An Nginx reverse proxy provides HTTPS, with PostgreSQL and Redis on a dedicated internal Docker network. Seven Linux and Windows hosts report to PatchMon; the research VMs and physical hypervisor are excluded. The [vulnerability management documentation](../vulnerability-management/README.md) records deployment and validation.
+PatchMon 2.1.8 runs in Docker Compose on a separate Ubuntu VM in VLAN 40. An Nginx reverse proxy provides HTTPS, with PostgreSQL and Redis on a dedicated internal Docker network. I enrolled seven Windows and Linux hosts. I excluded both research VMs, the firewall and the hypervisor from enrollment. [Vulnerability Operations](../vulnops/README.md) explains why Kali still receives scheduled maintenance and how I handle powered-off workstations.
 
 ## Design Decisions
 
@@ -63,7 +63,7 @@ PatchMon 2.1.8 runs in Docker Compose on a separate Ubuntu VM in VLAN 40. An Ngi
 | Keep console recovery available | Recover guest networking without depending on the affected management path |
 | Use one Wazuh VM | Limit operational complexity while establishing telemetry |
 | Keep Nginx internal | Provide a repeatable application test target without public publishing |
-| Centralize patch management in VLAN 40 | Permit agent reporting across zones with specific TCP 443 exceptions |
+| Centralize patch reporting in VLAN 40 | Permit agent reporting across zones with specific TCP 443 exceptions |
 
 ## Constraints
 
@@ -77,4 +77,3 @@ Backup archive integrity has been checked. An isolated restore and application r
 
 - [Network Design](network-design.md)
 - [Firewall Configuration](firewall-configuration.md)
-
