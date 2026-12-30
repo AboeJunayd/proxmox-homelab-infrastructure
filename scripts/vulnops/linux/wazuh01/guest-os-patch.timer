@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly Guest OS Patch Schedule
+
+[Timer]
+OnCalendar=Thu *-*-* 03:00:00 Europe/Amsterdam
+Persistent=false
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

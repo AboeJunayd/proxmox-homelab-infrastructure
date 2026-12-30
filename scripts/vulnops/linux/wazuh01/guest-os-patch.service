@@ -1,0 +1,12 @@
+[Unit]
+Description=Weekly Guest OS Patch Maintenance
+Wants=network-online.target
+After=network-online.target apt-daily.service apt-daily-upgrade.service
+
+[Service]
+Type=oneshot
+Environment=TZ=Europe/Amsterdam
+Environment=MAINTENANCE_DAY=4
+Environment=MAINTENANCE_HOUR=03
+ExecStart=/usr/local/sbin/guest-os-patch.sh scheduled
+TimeoutStartSec=infinity
