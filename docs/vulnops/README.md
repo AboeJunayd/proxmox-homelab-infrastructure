@@ -37,4 +37,3 @@ DFIR01 remains manual to preserve the forensic environment. Wazuh stack upgrades
 
 ![PatchMon dashboard](../../screenshots/vulnerability-management/09-seven-hosts.png)
 
-Recurring schedules are configured; long-term unattended operation has not yet been established.
