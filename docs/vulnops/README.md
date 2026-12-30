@@ -25,6 +25,7 @@ As my homelab grew, checking every system manually for missing patches became im
 | [Guest orchestration](orchestration.md) | Python and QEMU Guest Agent |
 
 ## Automated Maintenance Workflow
+![Automated maintenance workflow](diagrams/automated-workflow.webp)
 
 A weekly systemd timer triggers the Python orchestrator on Proxmox. It processes idle VMs sequentially through the QEMU Guest Agent.
 
